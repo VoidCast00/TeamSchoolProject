@@ -39,7 +39,7 @@ func _input(event: InputEvent) -> void:
 		var sens := deg_to_rad(d * d * d * 8.0 * 0.15)
 		rotate_y(-(mouse_motion.x * sens))
 		neck.rotate_x(-(mouse_motion.y * sens))
-		neck.rotation.x = clamp(neck.rotation.x, deg_to_rad(-90), deg_to_rad(90))
+		neck.rotation.x = clamp(neck.rotation.x, deg_to_rad(-70), deg_to_rad(70))
 
 
 func _unhandled_input(event: InputEvent) -> void:

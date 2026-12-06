@@ -77,18 +77,22 @@ collision_mask = 7
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.014926, 0)
 collision_mask = 14
 
-[node name="Interactables" parent="." unique_id=325103204 instance=ExtResource("6_yk2rw")]
+[node name="Items" type="Node3D" parent="." unique_id=1221251968]
+
+[node name="itemSpawner" type="Node" parent="Items" unique_id=1712311219]
+
+[node name="Interactables" parent="Items" unique_id=325103204 instance=ExtResource("6_yk2rw")]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 7.169037, 0)
 itemData = ExtResource("7_pgfo6")
 
-[node name="Interactables2" parent="." unique_id=1722612977 instance=ExtResource("6_yk2rw")]
+[node name="Interactables2" parent="Items" unique_id=1722612977 instance=ExtResource("6_yk2rw")]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 7, 0)
 itemData = ExtResource("8_pgfo6")
 
-[node name="Interactables3" parent="." unique_id=1010650614 instance=ExtResource("6_yk2rw")]
+[node name="Interactables3" parent="Items" unique_id=1010650614 instance=ExtResource("6_yk2rw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 itemData = ExtResource("9_5lm8k")
 
-[node name="Interactables4" parent="." unique_id=569655761 instance=ExtResource("6_yk2rw")]
+[node name="Interactables4" parent="Items" unique_id=569655761 instance=ExtResource("6_yk2rw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 itemData = ExtResource("10_d4olb")

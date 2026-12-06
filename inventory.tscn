@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cyhtliprrkh30" path="res://hotbar.gd" id="2_5tt2m"]
 [ext_resource type="Script" uid="uid://b3t555siuhcgc" path="res://label.gd" id="4_mrqgh"]
 [ext_resource type="Texture2D" uid="uid://0nx15vfp044b" path="res://crosshair-000.png" id="5_dw5ng"]
+[ext_resource type="Script" uid="uid://ckb6dfactvp6f" path="res://fpscount.gd" id="6_0xmy5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ex6o"]
 bg_color = Color(0.41674656, 0.4167466, 0.41674656, 0.5882353)
@@ -142,3 +143,30 @@ offset_bottom = 37.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_dw5ng")
+
+[node name="Control" type="Control" parent="." unique_id=894108836 node_paths=PackedStringArray("label")]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -959.0
+offset_top = -538.0
+offset_right = 961.0
+offset_bottom = 529.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_0xmy5")
+label = NodePath("Label")
+
+[node name="Label" type="Label" parent="Control" unique_id=31973039]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -180.0
+offset_bottom = 55.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 40
+text = "FPS: 60"

@@ -19,6 +19,7 @@ const SUR_CELLS = [
 func _ready() -> void:
 	resetMaze(MAZE_SIZE, true)
 	MazeRecursiveDivision()
+	
 
 
 func generateMaze() -> void:
@@ -97,7 +98,10 @@ func MazeRecursiveDivision() -> void:
 		var dividedAny := false
 		for room in rooms:
 			if randf() < 0.010 and rooms.size() > 20:
+				#chance to not devide the room further 
+				#save all of the undevided rooms 
 				continue
+
 			var produced := divideRoom(room)
 			if produced.is_empty():
 				continue
