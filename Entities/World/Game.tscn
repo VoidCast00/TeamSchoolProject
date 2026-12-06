@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://d0l6qogrvw04e" path="res://resources/tools/Hammer.tres" id="8_pgfo6"]
 [ext_resource type="Resource" uid="uid://dx8rj4w0i3ll7" path="res://resources/tools/Battery.tres" id="9_5lm8k"]
 [ext_resource type="Resource" uid="uid://cx5uqbnj3e6fg" path="res://resources/tools/glowstick.tres" id="10_d4olb"]
+[ext_resource type="PackedScene" uid="uid://cu13hdk7y5swy" path="res://enemy.tscn" id="11_umemc"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_8iceo"]
 
@@ -41,6 +42,11 @@ volumetric_fog_enabled = true
 volumetric_fog_density = 0.03
 volumetric_fog_sky_affect = 0.075
 
+[sub_resource type="NavigationMesh" id="NavigationMesh_d4olb"]
+geometry_parsed_geometry_type = 0
+agent_height = 2.0
+agent_radius = 0.4
+
 [node name="Game" type="Node3D" unique_id=1074895714]
 
 [node name="moonPivot" type="Node3D" parent="." unique_id=924020870]
@@ -69,10 +75,6 @@ shadow_enabled = true
 [node name="GameManager" type="Node" parent="." unique_id=500077631]
 script = ExtResource("2_f5b4j")
 
-[node name="Maze" parent="." unique_id=1304220717 instance=ExtResource("3_2vbg6")]
-collision_layer = 8
-collision_mask = 7
-
 [node name="Player" parent="." unique_id=1761557711 instance=ExtResource("3_pnp1i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.014926, 0)
 collision_mask = 14
@@ -96,3 +98,13 @@ itemData = ExtResource("9_5lm8k")
 [node name="Interactables4" parent="Items" unique_id=569655761 instance=ExtResource("6_yk2rw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 itemData = ExtResource("10_d4olb")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=670829148]
+navigation_mesh = SubResource("NavigationMesh_d4olb")
+
+[node name="Maze" parent="NavigationRegion3D" unique_id=1304220717 instance=ExtResource("3_2vbg6")]
+collision_layer = 8
+collision_mask = 7
+
+[node name="Enemy" parent="." unique_id=1097767646 instance=ExtResource("11_umemc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -2.0818849)
