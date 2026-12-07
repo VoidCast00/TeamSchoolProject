@@ -18,9 +18,9 @@ func show_item(item_data: ItemData):
 		current_item_instance.rotation = Vector3.ZERO
 		current_item_instance.scale = Vector3(item_data.scale,item_data.scale,item_data.scale)
 		if item_data.ItemName:
-			Globals.curItemName = str(item_data.ItemName)
+			Global.curItemName = str(item_data.ItemName)
 	else:
-		Globals.curItemName = " "
+		Global.curItemName = " "
 		
 	add_child(current_item_instance)
  

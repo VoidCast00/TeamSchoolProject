@@ -1,5 +1,5 @@
 extends CharacterBody3D
-
+class_name Player
 @onready var neck: Node3D = $Neck
 @onready var interact_ray: RayCast3D = $Neck/Camera3D/InteractRay
 @export var SENS: float = 0.13
@@ -28,6 +28,7 @@ var _was_on_floor := false
 
 
 func _ready() -> void:
+	Global.playerRef = self
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	Inventory.item_drop.connect(drop_from_player)
 

@@ -1,20 +1,48 @@
 [gd_scene format=3 uid="uid://cu13hdk7y5swy"]
 
 [ext_resource type="Script" uid="uid://doej4864a6lua" path="res://scenes/enemies/enemy/enemy.gd" id="1_7k104"]
-[ext_resource type="Script" uid="uid://cwnloxp330m4t" path="res://scenes/enemies/enemy/ai/follow_player.gd" id="2_follow"]
+[ext_resource type="Script" uid="uid://cwnloxp330m4t" path="res://ai/tasks/follow_player.gd" id="2_5v1eo"]
+[ext_resource type="Script" uid="uid://ph2aqfmiwbjv" path="res://ai/tasks/is_player_near.gd" id="3_2jqkb"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x8mcd"]
 
+[sub_resource type="Gradient" id="Gradient_0owmy"]
+offsets = PackedFloat32Array(0, 0.60144925, 1)
+colors = PackedColorArray(0.14406255, 0.14406255, 0.14406255, 1, 0, 0, 0, 1, 0.5055328, 0, 0.051929332, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_75vfm"]
+frequency = 0.0192
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_p47bc"]
+noise = SubResource("FastNoiseLite_75vfm")
+color_ramp = SubResource("Gradient_0owmy")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lvxji"]
+albedo_texture = SubResource("NoiseTexture2D_p47bc")
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_3aygq"]
+material = SubResource("StandardMaterial3D_lvxji")
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_7k104"]
 
-[sub_resource type="BTAction" id="BTAction_follow"]
-script = ExtResource("2_follow")
+[sub_resource type="BTAction" id="BTAction_4b4q4"]
+script = ExtResource("2_5v1eo")
+
+[sub_resource type="BTCondition" id="BTCondition_5bb74"]
+script = ExtResource("3_2jqkb")
+
+[sub_resource type="BTDynamicSequence" id="BTDynamicSequence_jlgdt"]
+children = [SubResource("BTAction_4b4q4"), SubResource("BTCondition_5bb74")]
+
+[sub_resource type="BTWait" id="BTWait_7ytu1"]
+duration = 0.5
+
+[sub_resource type="BTDynamicSelector" id="BTDynamicSelector_5v1eo"]
+children = [SubResource("BTDynamicSequence_jlgdt"), SubResource("BTWait_7ytu1")]
 
 [sub_resource type="BehaviorTree" id="BehaviorTree_7k104"]
 blackboard_plan = SubResource("BlackboardPlan_7k104")
-root_task = SubResource("BTAction_follow")
+root_task = SubResource("BTDynamicSelector_5v1eo")
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_4gyqm"]
 
@@ -30,6 +58,7 @@ shape = SubResource("CapsuleShape3D_x8mcd")
 mesh = SubResource("CapsuleMesh_3aygq")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=984385487]
+debug_enabled = true
 
 [node name="BTPlayer" type="BTPlayer" parent="." unique_id=157695416]
 behavior_tree = SubResource("BehaviorTree_7k104")

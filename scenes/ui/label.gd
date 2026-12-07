@@ -2,4 +2,4 @@ extends Label
 @export var label: Label
 
 func _process(delta: float) -> void:
-	label.text = Globals.curItemName
+	label.text = Global.curItemName
