@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://c4qiva2hqxqvh"]
+
+[ext_resource type="Script" uid="uid://bd63cl2i2voft" path="res://scenes/levels/maze_generator.gd" id="1_d2s2v"]
+
+[sub_resource type="Gradient" id="Gradient_b4hy5"]
+offsets = PackedFloat32Array(0.072289154, 0.35714287, 0.5519481, 0.77272725, 1)
+colors = PackedColorArray(0.12955844, 0.12955847, 0.12955844, 1, 0.26752603, 0.2675261, 0.267526, 1, 0.1913141, 0.19131413, 0.19131409, 1, 0.24477646, 0.2447764, 0.24477625, 1, 0.26907235, 0.26907238, 0.2690723, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_s4k56"]
+frequency = 0.0063
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_d2s2v"]
+noise = SubResource("FastNoiseLite_s4k56")
+color_ramp = SubResource("Gradient_b4hy5")
+seamless = true
+in_3d_space = true
+seamless_blend_skirt = 0.141
+
+[sub_resource type="Gradient" id="Gradient_s4k56"]
+offsets = PackedFloat32Array(0.072289154, 1)
+colors = PackedColorArray(0.12955844, 0.12955847, 0.12955844, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_p1fuc"]
+frequency = 0.0063
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_h4mk4"]
+noise = SubResource("FastNoiseLite_p1fuc")
+color_ramp = SubResource("Gradient_s4k56")
+seamless = true
+in_3d_space = true
+as_normal_map = true
+seamless_blend_skirt = 0.141
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7wj86"]
+shading_mode = 2
+albedo_texture = SubResource("NoiseTexture2D_d2s2v")
+roughness_texture = SubResource("NoiseTexture2D_h4mk4")
+emission = Color(0.50534403, 0.5053441, 0.50534403, 1)
+rim_tint = 1.0
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_3uyv8"]
+material = SubResource("StandardMaterial3D_7wj86")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u7qxt"]
+
+[sub_resource type="Gradient" id="Gradient_j6ped"]
+offsets = PackedFloat32Array(0, 0.9939759)
+colors = PackedColorArray(0.38961926, 0.46698397, 0.5218417, 1, 0.6896494, 0.64430016, 0.5731141, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_b4hy5"]
+noise_type = 3
+frequency = 0.0204
+fractal_type = 0
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_s4k56"]
+noise = SubResource("FastNoiseLite_b4hy5")
+color_ramp = SubResource("Gradient_j6ped")
+seamless = true
+in_3d_space = true
+
+[sub_resource type="Gradient" id="Gradient_p1fuc"]
+colors = PackedColorArray(0.87058824, 0, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_d2s2v"]
+frequency = 0.0175
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_b4hy5"]
+noise = SubResource("FastNoiseLite_d2s2v")
+color_ramp = SubResource("Gradient_p1fuc")
+
+[sub_resource type="Gradient" id="Gradient_d2s2v"]
+offsets = PackedFloat32Array(0, 0.9939759)
+colors = PackedColorArray(0.38961926, 0.46698397, 0.5218417, 1, 0.6896494, 0.64430016, 0.5731141, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_j6ped"]
+noise_type = 3
+frequency = 0.0204
+fractal_type = 0
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_p1fuc"]
+noise = SubResource("FastNoiseLite_j6ped")
+color_ramp = SubResource("Gradient_d2s2v")
+seamless = true
+in_3d_space = true
+as_normal_map = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d2s2v"]
+albedo_texture = SubResource("NoiseTexture2D_s4k56")
+roughness_texture = SubResource("NoiseTexture2D_b4hy5")
+normal_enabled = true
+normal_scale = 10.28
+normal_texture = SubResource("NoiseTexture2D_p1fuc")
+heightmap_deep_parallax = true
+heightmap_min_layers = 8
+heightmap_max_layers = 32
+heightmap_texture = SubResource("NoiseTexture2D_b4hy5")
+refraction_texture = SubResource("NoiseTexture2D_b4hy5")
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_3aygq"]
+material = SubResource("StandardMaterial3D_d2s2v")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d2s2v"]
+
+[sub_resource type="MeshLibrary" id="MeshLibrary_3aygq"]
+item/0/name = ""
+item/0/mesh = SubResource("BoxMesh_3uyv8")
+item/0/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/0/mesh_cast_shadow = 1
+item/0/shapes = [SubResource("BoxShape3D_u7qxt"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/0/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/0/navigation_layers = 1
+item/1/name = ""
+item/1/mesh = SubResource("BoxMesh_3aygq")
+item/1/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/1/mesh_cast_shadow = 1
+item/1/shapes = [SubResource("BoxShape3D_d2s2v"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/1/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/1/navigation_layers = 1
+
+[node name="Maze" type="GridMap" unique_id=1304220717]
+transform = Transform3D(3, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0)
+mesh_library = SubResource("MeshLibrary_3aygq")
+cell_size = Vector3(1, 1, 1)
+collision_layer = 4
+collision_mask = 3
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="MazeGenerator" type="Node" parent="." unique_id=312610206]
+script = ExtResource("1_d2s2v")
