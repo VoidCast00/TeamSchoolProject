@@ -20,8 +20,8 @@ func _ready() -> void:
 	resetMaze(MAZE_SIZE, true)
 	MazeRecursiveDivision()
 
-var nav_region:NavigationRegion3D = get_parent().get_parent()
-	get_parent().get_parent().bake_navigation_mesh()
+#var nav_region:NavigationRegion3D = get_parent().get_parent()
+#get_parent().get_parent().bake_navigation_mesh()
 
 
 func generateMaze() -> void:
