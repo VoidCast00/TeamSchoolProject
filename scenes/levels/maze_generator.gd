@@ -1,6 +1,6 @@
 extends Node
 
-@export var MAZE_SIZE: Vector3i = Vector3i(100, 10, 100)
+@export var MAZE_SIZE: Vector3i = Vector3i(100, 10,100)
 @export var WALL_HEIGHT: int = 3
 @onready var maze: GridMap = $".."
 var startingCell := Vector2i.ZERO
@@ -19,7 +19,6 @@ const SUR_CELLS = [
 func _ready() -> void:
 	resetMaze(MAZE_SIZE, true)
 	MazeRecursiveDivision()
-
 	var nav_region:NavigationRegion3D = get_parent().get_parent()
 	get_parent().get_parent().bake_navigation_mesh()
 
@@ -102,10 +101,16 @@ func MazeRecursiveDivision() -> void:
 			if randf() < 0.010 and rooms.size() > 20:
 				#chance to not devide the room further 
 				#save all of the undevided rooms 
+				Global.rooms.append(room)
+				print(room)
+				deleteRooms.append(room)
 				continue
 
 			var produced := divideRoom(room)
 			if produced.is_empty():
+				if room.size.x > 4 and room.size.y > 4:
+					Global.rooms.append(room)
+				deleteRooms.append(room) 
 				continue
 			dividedAny = true
 			newRooms.append_array(produced)
@@ -115,6 +120,9 @@ func MazeRecursiveDivision() -> void:
 		for delRoom in deleteRooms:
 			rooms.erase(delRoom)
 		rooms.append_array(newRooms)
+
+
+
 
 
 func divideRoom(room: Rect2i) -> Array[Rect2i]:
@@ -186,3 +194,5 @@ func random_odd(a: int, b: int) -> int:
 	if lo > hi:
 		lo = hi
 	return 2 * randi_range(lo, hi) + 1
+	
+	
