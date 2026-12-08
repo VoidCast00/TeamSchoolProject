@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://tdo66p43qsls"]
+
+[ext_resource type="Script" uid="uid://bqla46umepn56" path="res://scenes/items/interactables.gd" id="1_e63yg"]
+
+[sub_resource type="Resource" id="Resource_e8eaw"]
+
+[sub_resource type="Curve" id="Curve_e63yg"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_d2ide"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_60bjx"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_8kbhq"]
+curve_x = SubResource("Curve_e63yg")
+curve_y = SubResource("Curve_d2ide")
+curve_z = SubResource("Curve_60bjx")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8ex6o"]
+emission_shape = 1
+emission_sphere_radius = 0.3
+gravity = Vector3(0, 0.25, 0)
+scale_min = 0.049999997
+scale_max = 0.08
+scale_curve = SubResource("CurveXYZTexture_8kbhq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d2ide"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="QuadMesh" id="QuadMesh_e63yg"]
+material = SubResource("StandardMaterial3D_d2ide")
+
+[node name="Interactables" type="RigidBody3D" unique_id=325103204 node_paths=PackedStringArray("interactables") groups=["interactable"]]
+collision_layer = 4
+collision_mask = 15
+script = ExtResource("1_e63yg")
+interactables = NodePath(".")
+itemData = SubResource("Resource_e8eaw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=755946906]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=2007782615]
+amount = 4
+lifetime = 5.0
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_8ex6o")
+draw_pass_1 = SubResource("QuadMesh_e63yg")

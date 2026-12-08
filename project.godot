@@ -18,7 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Inventory="*uid://bi77rvwndjlax"
-Globals="*uid://cktge3gh1h0xa"
+Global="*uid://cktge3gh1h0xa"
 
 [display]
 
@@ -27,6 +27,18 @@ window/size/viewport_height=1080
 window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[file_customization]
+
+folder_colors={
+"res://addons/": "gray",
+"res://ai/": "green",
+"res://assets/": "purple",
+"res://data/": "blue",
+"res://goyslop/": "gray",
+"res://scenes/": "red",
+"res://scripts/": "green"
+}
 
 [global_group]
 
