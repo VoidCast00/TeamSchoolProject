@@ -14,6 +14,7 @@
 [ext_resource type="Resource" uid="uid://cx5uqbnj3e6fg" path="res://data/items/glowstick.tres" id="10_d4olb"]
 [ext_resource type="Resource" uid="uid://dp7a1wkg0dn7k" path="res://data/items/masterKey.tres" id="11_msvhk"]
 [ext_resource type="PackedScene" uid="uid://cu13hdk7y5swy" path="res://scenes/enemies/enemy/enemy.tscn" id="11_umemc"]
+[ext_resource type="PackedScene" uid="uid://b03k4buc774ka" path="res://scenes/generator/generator.tscn" id="15_vhn27"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_8iceo"]
 
@@ -101,3 +102,6 @@ collision_mask = 7
 
 [node name="Enemy" parent="." unique_id=1097767646 instance=ExtResource("11_umemc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -2.0818849)
+
+[node name="Generator" parent="." unique_id=1686022046 instance=ExtResource("15_vhn27")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -1.5197759, 1.2295666, 0.5813133)
