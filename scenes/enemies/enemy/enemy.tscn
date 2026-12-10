@@ -20,8 +20,17 @@ frequency = 0.0192
 noise = SubResource("FastNoiseLite_75vfm")
 color_ramp = SubResource("Gradient_0owmy")
 
+[sub_resource type="Gradient" id="Gradient_4w3kj"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jeqdh"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8xycm"]
+noise = SubResource("FastNoiseLite_jeqdh")
+color_ramp = SubResource("Gradient_4w3kj")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lvxji"]
 albedo_texture = SubResource("NoiseTexture2D_p47bc")
+ao_texture = SubResource("NoiseTexture2D_8xycm")
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_3aygq"]
 material = SubResource("StandardMaterial3D_lvxji")
