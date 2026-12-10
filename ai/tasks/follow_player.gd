@@ -4,11 +4,6 @@ extends BTAction
 ## Returns RUNNING when chasing, FAILURE if there is no player
 @export var SPEED :float= 500
 
-## Rubber banding: speed when the player is at/below near_distance, and at/above far_distance.
-@export var min_speed: float = 3.0
-@export var max_speed: float = 9.0
-@export var near_distance: float = 5.0
-@export var far_distance: float = 30.0
 
 var enemy:Enemy
 var nav:NavigationAgent3D

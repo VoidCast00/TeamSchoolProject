@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="TeamSchoolProject3D"
+config/name="WestChaser"
 run/main_scene="uid://cluxsx1ap4rmu"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
