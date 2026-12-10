@@ -18,22 +18,23 @@ color_ramp = SubResource("Gradient_s5be7")
 albedo_texture = SubResource("NoiseTexture2D_pd0ml")
 albedo_texture_force_srgb = true
 emission_enabled = true
+emission = Color(0.2, 1, 0.35, 1)
+emission_energy_multiplier = 1.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_3aygq"]
 material = SubResource("StandardMaterial3D_x8mcd")
-radius = 1.2802734
-height = 7.904297
+radius = 0.12802734
+height = 0.7904297
 
 [node name="LightStick" type="Node3D" unique_id=1073069802]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1960882021]
-transform = Transform3D(1, 0, 0, 0, 0.9721095, -0.23452789, 0, 0.23452789, 0.9721095, 0, -2.2221804, 0)
+transform = Transform3D(1, 0, 0, 0, 0.9721095, -0.23452789, 0, 0.23452789, 0.9721095, 0, -0.22221804, 0)
 gi_mode = 2
 mesh = SubResource("CapsuleMesh_3aygq")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2114206401]
-light_color = Color(0.15928918, 0.33333826, 0.11907712, 1)
-light_energy = 8.432
-light_indirect_energy = 8.287
-omni_range = 41.831978
+light_color = Color(0.3, 1, 0.4, 1)
+light_energy = 0.5
+omni_range = 12.0
+omni_attenuation = 0.7

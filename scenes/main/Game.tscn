@@ -15,7 +15,6 @@
 [ext_resource type="Resource" uid="uid://dp7a1wkg0dn7k" path="res://data/items/masterKey.tres" id="11_msvhk"]
 [ext_resource type="PackedScene" uid="uid://cu13hdk7y5swy" path="res://scenes/enemies/enemy/enemy.tscn" id="11_umemc"]
 [ext_resource type="Script" uid="uid://dpexkaqlc8ebk" path="res://scenes/main/generators.gd" id="15_vhn27"]
-[ext_resource type="PackedScene" uid="uid://b03k4buc774ka" path="res://scenes/generator/generator.tscn" id="15_vhn27"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_8iceo"]
 
@@ -44,7 +43,8 @@ glow_strength = 2.0
 glow_bloom = 0.05
 glow_blend_mode = 0
 volumetric_fog_enabled = true
-volumetric_fog_density = 0.03
+volumetric_fog_density = 0.1
+volumetric_fog_albedo = Color(0.4, 0.4, 0.43, 1)
 volumetric_fog_sky_affect = 0.075
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_d4olb"]
@@ -103,3 +103,6 @@ collision_mask = 7
 
 [node name="Enemy" parent="." unique_id=1097767646 instance=ExtResource("11_umemc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -2.0818849)
+
+[node name="generators" type="Node3D" parent="." unique_id=565886607]
+script = ExtResource("15_vhn27")

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bmf78bkynhn7t"]
 
 [ext_resource type="Script" uid="uid://cosvolw7c1dwf" path="res://scenes/player/player.gd" id="1_mv1ah"]
-[ext_resource type="Script" uid="uid://orr8o44e88xw" path="res://scenes/player/camera.gd" id="2_3uyv8"]
 [ext_resource type="Script" uid="uid://va7kvt7i67g4" path="res://scenes/player/neck.gd" id="2_tekja"]
 [ext_resource type="Script" uid="uid://cgrkhnj6y41po" path="res://scenes/player/view_model.gd" id="3_lu8i8"]
 [ext_resource type="Script" uid="uid://cginmjiqqss33" path="res://scenes/player/hit_overlay.gd" id="5_75vfm"]
@@ -42,7 +41,7 @@ collision_mask = 4
 [node name="Flashlight" type="Node3D" parent="Neck/Camera3D" unique_id=1290756780]
 visible = false
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Neck/Camera3D/Flashlight" unique_id=768963645 node_paths=PackedStringArray("spot_light_3d")]
+[node name="SpotLight3D" type="SpotLight3D" parent="Neck/Camera3D/Flashlight" unique_id=768963645]
 transform = Transform3D(0.98456854, -0.17499958, 0, 0.17499958, 0.98456854, 0, 0, 0, 1, 0, 0, 0)
 light_color = Color(0.922576, 0.9082313, 0.8642909, 1)
 light_energy = 5.0
@@ -53,8 +52,6 @@ spot_range = 50.0
 spot_attenuation = 0.5
 spot_angle = 40.0
 spot_angle_attenuation = 4.0
-script = ExtResource("2_3uyv8")
-spot_light_3d = NodePath(".")
 
 [node name="viewModel" type="Node3D" parent="Neck" unique_id=1656959310]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.15, -0.65)
