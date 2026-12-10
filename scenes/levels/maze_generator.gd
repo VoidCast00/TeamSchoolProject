@@ -17,25 +17,26 @@ const SUR_CELLS = [
 ]
 
 func _ready() -> void:
+	# Let other scripts convert room cells into world positions
+	Global.maze = maze
 	resetMaze(MAZE_SIZE, true)
 	MazeRecursiveDivision()
 	var nav_region:NavigationRegion3D = get_parent().get_parent()
 	get_parent().get_parent().bake_navigation_mesh()
 	chooseGeneratorRooms()
-	
+
+#keeps the 3 biggest room s
 func chooseGeneratorRooms():
 	for room in Global.rooms:
 		var curMaxRoom = room
 		for slot in Global.generatorRooms.size():
-			if curMaxRoom.size >= Global.generatorRooms[slot].size:
+			if curMaxRoom.size.x * curMaxRoom.size.y >= room.size.x * room.size.y:
 				var temp = Global.generatorRooms[slot]
 				Global.generatorRooms[slot] = curMaxRoom
 				curMaxRoom = temp
-				
-				
-				
-				
-	
+
+ 
+
 
 func generateMaze() -> void:
 	var currentCell := startingCell

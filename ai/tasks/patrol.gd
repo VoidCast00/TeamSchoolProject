@@ -4,11 +4,6 @@ extends BTAction
 ## Returns RUNNING when chasing, FAILURE if there is no player
 @export var SPEED :float= 500
 
-## Rubber banding: speed when the player is at/below near_distance, and at/above far_distance.
-@export var min_speed: float = 3.0
-@export var max_speed: float = 9.0
-@export var near_distance: float = 5.0
-@export var far_distance: float = 30.0
 
 var enemy:Enemy
 var nav:NavigationAgent3D
@@ -33,10 +28,11 @@ func _tick(delta: float) -> Status:
 
 
 	if( nav.is_navigation_finished()):
+		#random floor cell in a random room
 		var room : Rect2i = Global.rooms.pick_random()
-		nav.target_position.x = randi_range(room.position.x, room.end.x)
-		nav.target_position.z = randi_range(room.position.y, room.end.y)
-		nav.target_position.y = Global.playerRef.global_position.y
+		var target := Global.random_point_in_room(room)
+		target.y = Global.playerRef.global_position.y
+		nav.target_position = target
 		enemy.velocity = Vector3.ZERO
 		return SUCCESS
 		
