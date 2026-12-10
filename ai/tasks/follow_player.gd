@@ -13,14 +13,15 @@ extends BTAction
 var enemy:Enemy
 var nav:NavigationAgent3D
 
+#limbo ai name generator
+func _generate_name() -> String:
+	return "Follow player speed:  %s " % SPEED
+
 
 func _setup() -> void:
 	enemy = agent as Enemy
 	nav = enemy.get_node("NavigationAgent3D") as NavigationAgent3D
 
-# Shown as the task's label in the LimboAI editor (needs @tool).
-func _generate_name() -> String:
-	return "FollowPlayer"
 
 
 # Called every physics frame while the tree is running this task.

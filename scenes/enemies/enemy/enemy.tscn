@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://cu13hdk7y5swy"]
 
 [ext_resource type="Script" uid="uid://doej4864a6lua" path="res://scenes/enemies/enemy/enemy.gd" id="1_7k104"]
-[ext_resource type="Script" uid="uid://cwnloxp330m4t" path="res://ai/tasks/follow_player.gd" id="2_5v1eo"]
 [ext_resource type="Script" uid="uid://ph2aqfmiwbjv" path="res://ai/tasks/is_player_near.gd" id="3_2jqkb"]
+[ext_resource type="Script" uid="uid://wlwq0i0l8agu" path="res://ai/tasks/follow_LastSeenPos.gd" id="3_4b4q4"]
+[ext_resource type="Script" uid="uid://dncwxdiy4bk46" path="res://ai/tasks/attack.gd" id="4_2jqkb"]
+[ext_resource type="Script" uid="uid://bt3tvsy8csone" path="res://ai/tasks/canSeePlayer.gd" id="4_4b4q4"]
+[ext_resource type="Script" uid="uid://id766yauik2r" path="res://ai/tasks/patrol.gd" id="6_5bb74"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x8mcd"]
 
@@ -25,22 +28,40 @@ material = SubResource("StandardMaterial3D_lvxji")
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_5v1eo"]
 
-[sub_resource type="BTCondition" id="BTCondition_2jqkb"]
-script = ExtResource("3_2jqkb")
-
-[sub_resource type="BTAction" id="BTAction_4b4q4"]
-script = ExtResource("2_5v1eo")
-SPEED = 400.0
-
-[sub_resource type="BTDynamicSequence" id="BTDynamicSequence_5bb74"]
-children = [SubResource("BTCondition_2jqkb"), SubResource("BTAction_4b4q4")]
+[sub_resource type="BTCondition" id="BTCondition_5bb74"]
+script = ExtResource("4_4b4q4")
 
 [sub_resource type="BTAction" id="BTAction_wbf86"]
-script = ExtResource("2_5v1eo")
-SPEED = 600.0
+script = ExtResource("3_4b4q4")
+
+[sub_resource type="BTDynamicSequence" id="BTDynamicSequence_5bb74"]
+custom_name = "Chase"
+children = [SubResource("BTCondition_5bb74"), SubResource("BTAction_wbf86")]
+
+[sub_resource type="BTCondition" id="BTCondition_4b4q4"]
+script = ExtResource("3_2jqkb")
+detect_distance = 2.0
+
+[sub_resource type="BTAction" id="BTAction_5bb74"]
+script = ExtResource("4_2jqkb")
+
+[sub_resource type="BTDynamicSequence" id="BTDynamicSequence_wbf86"]
+custom_name = "Bite"
+children = [SubResource("BTCondition_4b4q4"), SubResource("BTAction_5bb74")]
+
+[sub_resource type="BTAction" id="BTAction_b6002"]
+script = ExtResource("6_5bb74")
+SPEED = 300.0
+
+[sub_resource type="BTRandomWait" id="BTRandomWait_b2syh"]
+max_duration = 10.0
+
+[sub_resource type="BTSequence" id="BTSequence_wbf86"]
+custom_name = "Patrol"
+children = [SubResource("BTAction_b6002"), SubResource("BTRandomWait_b2syh")]
 
 [sub_resource type="BTDynamicSelector" id="BTDynamicSelector_b6002"]
-children = [SubResource("BTDynamicSequence_5bb74"), SubResource("BTAction_wbf86")]
+children = [SubResource("BTDynamicSequence_5bb74"), SubResource("BTDynamicSequence_wbf86"), SubResource("BTSequence_wbf86")]
 
 [sub_resource type="BehaviorTree" id="BehaviorTree_3aygq"]
 blackboard_plan = SubResource("BlackboardPlan_5v1eo")
@@ -60,8 +81,13 @@ shape = SubResource("CapsuleShape3D_x8mcd")
 mesh = SubResource("CapsuleMesh_3aygq")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=984385487]
+path_desired_distance = 0.6
+avoidance_enabled = true
 debug_enabled = true
 
 [node name="BTPlayer" type="BTPlayer" parent="." unique_id=840878483]
 behavior_tree = SubResource("BehaviorTree_3aygq")
 blackboard_plan = SubResource("BlackboardPlan_b2syh")
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=2029848739]
+collision_mask = 13

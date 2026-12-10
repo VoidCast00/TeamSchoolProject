@@ -1,6 +1,6 @@
 @tool
 extends BTCondition
-## A condition ONLy answers SUCCESS, FAILURE never RUNNING 
+#A condition ONLy answers SUCCESS, FAILURE never RUNNING 
 
 @export var detect_distance: float = 10.0
 var enemy:Enemy
