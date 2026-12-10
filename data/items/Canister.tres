@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bmmtg57js8j81"]
+
+[ext_resource type="Texture2D" uid="uid://boimq8g0hpxju" path="res://assets/sprites/items/canister/canisterure.PNG" id="1_6xw7m"]
+[ext_resource type="PackedScene" uid="uid://tdo66p43qsls" path="res://scenes/items/interactables.tscn" id="1_j72x3"]
+[ext_resource type="PackedScene" uid="uid://cm8ol8y71uv8f" path="res://scenes/items/canister/fuel_canister.tscn" id="2_6xw7m"]
+[ext_resource type="Script" uid="uid://ey1p1ft7pgdv" path="res://scripts/resources/ItemData.gd" id="2_rb8fj"]
+
+[resource]
+script = ExtResource("2_rb8fj")
+ItemName = "Canister"
+icon = ExtResource("1_6xw7m")
+meshScene = ExtResource("2_6xw7m")
+scale = 1.0
+metadata/_custom_type_script = "uid://ey1p1ft7pgdv"

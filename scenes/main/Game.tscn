@@ -14,6 +14,7 @@
 [ext_resource type="Resource" uid="uid://cx5uqbnj3e6fg" path="res://data/items/glowstick.tres" id="10_d4olb"]
 [ext_resource type="Resource" uid="uid://dp7a1wkg0dn7k" path="res://data/items/masterKey.tres" id="11_msvhk"]
 [ext_resource type="PackedScene" uid="uid://cu13hdk7y5swy" path="res://scenes/enemies/enemy/enemy.tscn" id="11_umemc"]
+[ext_resource type="Resource" uid="uid://bmmtg57js8j81" path="res://data/items/Canister.tres" id="12_nvk7l"]
 [ext_resource type="Script" uid="uid://dpexkaqlc8ebk" path="res://scenes/main/generators.gd" id="15_vhn27"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_8iceo"]
@@ -88,7 +89,7 @@ collision_mask = 14
 
 [node name="itemSpawner" type="Node" parent="Items" unique_id=1712311219]
 script = ExtResource("5_anm5x")
-items = Array[ExtResource("6_vs3mj")]([ExtResource("10_d4olb"), ExtResource("8_pgfo6"), ExtResource("9_5lm8k"), ExtResource("7_pgfo6"), ExtResource("11_msvhk"), ExtResource("10_d4olb"), ExtResource("10_d4olb")])
+items = Array[ExtResource("6_vs3mj")]([ExtResource("10_d4olb"), ExtResource("8_pgfo6"), ExtResource("9_5lm8k"), ExtResource("7_pgfo6"), ExtResource("11_msvhk"), ExtResource("10_d4olb"), ExtResource("10_d4olb"), ExtResource("12_nvk7l")])
 
 [node name="battery" parent="Items" unique_id=1010650614 instance=ExtResource("6_yk2rw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.7829094, 0)

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cm8ol8y71uv8f"]
+
+[ext_resource type="PackedScene" uid="uid://c445n781ct5qk" path="res://assets/sprites/items/canister/FuelCanister.fbx" id="1_oe8sx"]
+[ext_resource type="Texture2D" uid="uid://c1xw6eejy6piw" path="res://assets/sprites/items/canister/Kanister_low_DefaultMaterial_BaseColor.png" id="2_cfcbw"]
+[ext_resource type="Texture2D" uid="uid://8fd74pi651i" path="res://goyslop/Rusty+version/Kanister_low_DefaultMaterial_Roughness.png" id="3_3k76y"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c112r"]
+albedo_texture = ExtResource("2_cfcbw")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cjype"]
+albedo_texture = ExtResource("3_3k76y")
+
+[node name="FuelCanister" unique_id=1316097509 instance=ExtResource("1_oe8sx")]
+
+[node name="GasTank" parent="." index="0" unique_id=1943684544]
+material_override = SubResource("StandardMaterial3D_c112r")
+surface_material_override/0 = SubResource("StandardMaterial3D_cjype")
