@@ -6,8 +6,11 @@
 [ext_resource type="Script" uid="uid://dncwxdiy4bk46" path="res://ai/tasks/attack.gd" id="4_2jqkb"]
 [ext_resource type="Script" uid="uid://bt3tvsy8csone" path="res://ai/tasks/canSeePlayer.gd" id="4_4b4q4"]
 [ext_resource type="Script" uid="uid://id766yauik2r" path="res://ai/tasks/patrol.gd" id="6_5bb74"]
+[ext_resource type="Texture2D" uid="uid://7l5wr6j3mjel" path="res://scenes/enemies/enemy/Kanie.jpg" id="7_wbf86"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x8mcd"]
+radius = 0.2783203
+height = 2.0214844
 
 [sub_resource type="Gradient" id="Gradient_0owmy"]
 offsets = PackedFloat32Array(0, 0.60144925, 1)
@@ -49,7 +52,7 @@ children = [SubResource("BTCondition_5bb74"), SubResource("BTAction_wbf86")]
 
 [sub_resource type="BTCondition" id="BTCondition_4b4q4"]
 script = ExtResource("3_2jqkb")
-detect_distance = 2.0
+detect_distance = 3.0
 
 [sub_resource type="BTAction" id="BTAction_5bb74"]
 script = ExtResource("4_2jqkb")
@@ -84,9 +87,11 @@ collision_mask = 13
 script = ExtResource("1_7k104")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1761786884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0107421875, 0)
 shape = SubResource("CapsuleShape3D_x8mcd")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=526124634]
+visible = false
 mesh = SubResource("CapsuleMesh_3aygq")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=984385487]
@@ -100,3 +105,7 @@ blackboard_plan = SubResource("BlackboardPlan_b2syh")
 
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=2029848739]
 collision_mask = 13
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=876171463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5336552, 0)
+texture = ExtResource("7_wbf86")

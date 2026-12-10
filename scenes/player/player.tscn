@@ -4,10 +4,17 @@
 [ext_resource type="Script" uid="uid://orr8o44e88xw" path="res://scenes/player/camera.gd" id="2_3uyv8"]
 [ext_resource type="Script" uid="uid://va7kvt7i67g4" path="res://scenes/player/neck.gd" id="2_tekja"]
 [ext_resource type="Script" uid="uid://cgrkhnj6y41po" path="res://scenes/player/view_model.gd" id="3_lu8i8"]
+[ext_resource type="Script" uid="uid://cginmjiqqss33" path="res://scenes/player/hit_overlay.gd" id="5_75vfm"]
+[ext_resource type="Shader" uid="uid://lyswt8gykle1" path="res://scenes/player/player.gdshader" id="5_p47bc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3aygq"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_3aygq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3aygq"]
+shader = ExtResource("5_p47bc")
+shader_parameter/tint = Color(1, 0, 0, 1)
+shader_parameter/intensity = 0.0
 
 [node name="Player" type="CharacterBody3D" unique_id=1761557711 groups=["player"]]
 collision_mask = 6
@@ -52,3 +59,16 @@ spot_light_3d = NodePath(".")
 [node name="viewModel" type="Node3D" parent="Neck" unique_id=1656959310]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.15, -0.65)
 script = ExtResource("3_lu8i8")
+
+[node name="HitOverlay" type="CanvasLayer" parent="." unique_id=1604992700]
+layer = 10
+script = ExtResource("5_75vfm")
+
+[node name="Vignette" type="ColorRect" parent="HitOverlay" unique_id=560321744]
+material = SubResource("ShaderMaterial_3aygq")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -22,7 +22,6 @@ func _ready() -> void:
 	var nav_region:NavigationRegion3D = get_parent().get_parent()
 	get_parent().get_parent().bake_navigation_mesh()
 	chooseGeneratorRooms()
-	print(Global.generatorRooms)
 	
 func chooseGeneratorRooms():
 	for room in Global.rooms:

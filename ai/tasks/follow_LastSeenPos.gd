@@ -43,6 +43,7 @@ func _tick(delta: float) -> Status:
 	var dir = nextPos - enemy.global_position
 	dir.y = 0
 	dir = dir.normalized()
+	enemy.look_at(Global.playerRef.global_position)
 	enemy.velocity.x = dir.x * SPEED * delta
 	enemy.velocity.z = dir.z * SPEED * delta
 	

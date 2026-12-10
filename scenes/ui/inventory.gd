@@ -27,7 +27,6 @@ func add_item(item: ItemData) -> bool:
 	return false
 
 func select_slot(index: int):
-	print(index)
 	selected_slot = clamp(index, 0, Inventory_space - 1)
 	slot_selected.emit(selected_slot)
 	
