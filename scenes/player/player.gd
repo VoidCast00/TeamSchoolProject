@@ -17,7 +17,7 @@ const AIR_MAX_SPEED := 1.2    # low cap — this is what enables air-strafing ga
 const AIR_STEER := 25.0       # how hard you can steer existing momentum mid-air (deg/sec-ish)
 
 # Jump
-const JUMP_VELOCITY := 15.5
+const JUMP_VELOCITY := 5.5
 const JUMP_BUFFER := 0.12
 const COYOTE_TIME := 0.10
 const AUTOHOP := true        # hold space to chain hops like q3/source
