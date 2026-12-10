@@ -26,10 +26,15 @@ func _ready() -> void:
 	
 func chooseGeneratorRooms():
 	for room in Global.rooms:
+		var curMaxRoom = room
 		for slot in Global.generatorRooms.size():
-			if room.size >= Global.generatorRooms[slot].size:
-				Global.generatorRooms[slot] = room
-				break
+			if curMaxRoom.size >= Global.generatorRooms[slot].size:
+				var temp = Global.generatorRooms[slot]
+				Global.generatorRooms[slot] = curMaxRoom
+				curMaxRoom = temp
+				
+				
+				
 				
 	
 

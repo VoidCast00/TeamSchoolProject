@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://obhlod5a21a8"
+path="res://.godot/imported/All of the Lights (Clean) - Kanye West (feat. Rihanna & Kid Cudi).mp3-d63a9b1a8eabee80b11a34903523217a.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/All of the Lights (Clean) - Kanye West (feat. Rihanna & Kid Cudi).mp3"
+dest_files=["res://.godot/imported/All of the Lights (Clean) - Kanye West (feat. Rihanna & Kid Cudi).mp3-d63a9b1a8eabee80b11a34903523217a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
