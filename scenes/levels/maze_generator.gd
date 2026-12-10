@@ -6,7 +6,9 @@ extends Node
 var startingCell := Vector2i.ZERO
 var steps: Array[Vector2i] = []
 var TILES_PER_DOOR := 6
+const CELLS_PER_ROOM := 25 
 const WALL_ITEM := 0
+const ROOF_ITEM := WALL_ITEM 
 const FLOOR_Y := 0
 
 const SUR_CELLS = [
@@ -20,6 +22,7 @@ func _ready() -> void:
 	# Let other scripts convert room cells into world positions
 	Global.maze = maze
 	resetMaze(MAZE_SIZE, true)
+	buildRoof(MAZE_SIZE)
 	MazeRecursiveDivision()
 	var nav_region:NavigationRegion3D = get_parent().get_parent()
 	get_parent().get_parent().bake_navigation_mesh()
@@ -42,14 +45,11 @@ func generateMaze() -> void:
 	var currentCell := startingCell
 	carve(startingCell)
 	steps.append(startingCell)
-
 	while steps.size() > 0:
 		var surroundingCells := getSurroundingCells(currentCell)
-
 		if surroundingCells.size() != 0:
 			var nextCell: Vector2i = surroundingCells.pick_random()
 			var middle: Vector2i = currentCell + (nextCell - currentCell) / 2
-
 			carve(middle)
 			carve(nextCell)
 
@@ -94,13 +94,21 @@ func resetMaze(size: Vector3i, hollow: bool = false) -> void:
 					maze.set_cell_item(pos, 0)
 
 
+
+func buildRoof(size: Vector3i) -> void:
+	var roof_y := MAZE_SIZE.y - 1
+	for x in range(int(-size.x * 0.5), int(size.x * 0.5) + 1):
+		for z in range(int(-size.z * 0.5), int(size.z * 0.5) + 1):
+			maze.set_cell_item(Vector3i(x, roof_y, z), ROOF_ITEM)
+
+
 func carve(cell: Vector2i) -> void:
 	for i in range(0, MAZE_SIZE.y):
 		maze.set_cell_item(Vector3i(cell.x, i, cell.y), -1)
 
 
 func MazeRecursiveDivision() -> void:
-	var maxRoomCount := 400
+	var maxRoomCount: int = (MAZE_SIZE.x * MAZE_SIZE.z) / CELLS_PER_ROOM
 	var rooms: Array[Rect2i] = []
 	var x_min := int(-MAZE_SIZE.x * 0.5) + 1
 	var z_min := int(-MAZE_SIZE.z * 0.5) + 1

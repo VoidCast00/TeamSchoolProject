@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://1gcxw2nr4di6" path="res://scenes/ui/slot.tscn" id="1_fkxp6"]
 [ext_resource type="Script" uid="uid://ddsf18l3u8ofv" path="res://scenes/ui/inventory.gd" id="1_psafj"]
 [ext_resource type="Script" uid="uid://cyhtliprrkh30" path="res://scenes/ui/hotbar.gd" id="2_5tt2m"]
+[ext_resource type="Script" uid="uid://ey1p1ft7pgdv" path="res://scripts/resources/ItemData.gd" id="2_vj5ws"]
+[ext_resource type="Resource" uid="uid://dx8rj4w0i3ll7" path="res://data/items/Battery.tres" id="3_i8fht"]
 [ext_resource type="Script" uid="uid://b3t555siuhcgc" path="res://scenes/ui/label.gd" id="4_mrqgh"]
 [ext_resource type="Texture2D" uid="uid://0nx15vfp044b" path="res://assets/ui/crosshair-000.png" id="5_dw5ng"]
 [ext_resource type="Script" uid="uid://ckb6dfactvp6f" path="res://scenes/ui/fpscount.gd" id="6_0xmy5"]
@@ -41,6 +43,7 @@ events = [SubResource("InputEventKey_dw5ng")]
 
 [node name="Inventory" type="Node" unique_id=205148348]
 script = ExtResource("1_psafj")
+inventory = Array[ExtResource("2_vj5ws")]([ExtResource("3_i8fht")])
 
 [node name="Ui" type="CanvasLayer" parent="." unique_id=884222541]
 

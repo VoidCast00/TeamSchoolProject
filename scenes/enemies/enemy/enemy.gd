@@ -26,7 +26,6 @@ func _process(delta: float) -> void:
 			music.volume_linear = 1.0
 			music.play()
 	else:
-		print(timer)
 		if music.playing:
 			timer -= delta
 			music.volume_linear = timer / 3.0
