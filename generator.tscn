@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bg75poqdillcm"]
+
+[ext_resource type="PackedScene" uid="uid://b0win24dt0p02" path="res://goyslop/Generator/Generator.fbx" id="1_yybav"]
+
+[node name="Generator" unique_id=1686022046 instance=ExtResource("1_yybav")]
