@@ -12,12 +12,11 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1996897385]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.9)
-visible = false
 light_color = Color(0.922576, 0.9082313, 0.8642909, 1)
-light_energy = 6.0
+light_energy = 7.926
 light_volumetric_fog_energy = 0.25
 shadow_enabled = true
-spot_range = 40.0
+spot_range = 82.827896
 spot_attenuation = 0.5
-spot_angle = 25.0
+spot_angle = 33.702343
 spot_angle_attenuation = 2.0

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vw2vsp820dtx"
-path="res://.godot/imported/glowstick.PNG-a3c5ac0d863ae1a2aaff4d5f2726a1ed.ctex"
+path="res://.godot/imported/uranium_rod.PNG-4de1a8ac27cc987c6b25830feeab0c93.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/items/glowstick/glowstick.PNG"
-dest_files=["res://.godot/imported/glowstick.PNG-a3c5ac0d863ae1a2aaff4d5f2726a1ed.ctex"]
+source_file="res://assets/sprites/items/uranium_rod/uranium_rod.PNG"
+dest_files=["res://.godot/imported/uranium_rod.PNG-4de1a8ac27cc987c6b25830feeab0c93.ctex"]
 
 [params]
 

@@ -11,7 +11,7 @@
 [ext_resource type="Resource" uid="uid://bp505h7c2spk8" path="res://data/items/Cutter.tres" id="7_pgfo6"]
 [ext_resource type="Resource" uid="uid://d0l6qogrvw04e" path="res://data/items/Hammer.tres" id="8_pgfo6"]
 [ext_resource type="Resource" uid="uid://dx8rj4w0i3ll7" path="res://data/items/Battery.tres" id="9_5lm8k"]
-[ext_resource type="Resource" uid="uid://cx5uqbnj3e6fg" path="res://data/items/glowstick.tres" id="10_d4olb"]
+[ext_resource type="Resource" uid="uid://cx5uqbnj3e6fg" path="res://data/items/uranium_rod.tres" id="10_d4olb"]
 [ext_resource type="Resource" uid="uid://dp7a1wkg0dn7k" path="res://data/items/masterKey.tres" id="11_msvhk"]
 [ext_resource type="PackedScene" uid="uid://cu13hdk7y5swy" path="res://scenes/enemies/enemy/enemy.tscn" id="11_umemc"]
 [ext_resource type="Resource" uid="uid://bmmtg57js8j81" path="res://data/items/Canister.tres" id="12_nvk7l"]
@@ -44,9 +44,9 @@ glow_strength = 2.0
 glow_bloom = 0.05
 glow_blend_mode = 0
 volumetric_fog_enabled = true
-volumetric_fog_density = 0.1
+volumetric_fog_density = 0.1737
 volumetric_fog_albedo = Color(0.4, 0.4, 0.43, 1)
-volumetric_fog_sky_affect = 0.075
+volumetric_fog_sky_affect = 0.794
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_d4olb"]
 geometry_parsed_geometry_type = 0

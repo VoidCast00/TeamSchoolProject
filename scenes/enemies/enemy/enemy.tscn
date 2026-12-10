@@ -10,7 +10,7 @@
 [ext_resource type="AudioStream" uid="uid://cvkwrtclclbhc" path="res://assets/audio/music/kayne cursed audio.mp3" id="8_b6002"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x8mcd"]
-radius = 0.2783203
+radius = 0.15429688
 height = 2.0214844
 
 [sub_resource type="Gradient" id="Gradient_0owmy"]
@@ -99,7 +99,6 @@ mesh = SubResource("CapsuleMesh_3aygq")
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=984385487]
 path_desired_distance = 0.6
 avoidance_enabled = true
-debug_enabled = true
 
 [node name="BTPlayer" type="BTPlayer" parent="." unique_id=840878483]
 behavior_tree = SubResource("BehaviorTree_3aygq")
