@@ -5,6 +5,7 @@ var spawnHeight: float = 3.0
 var curItemName: String = ""
 var playerRef:Player
 var rooms:Array[Rect2i]= []
+var canSee = false
 var maze: GridMap
 signal healthUp
 signal healDown

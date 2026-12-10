@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bt3tvsy8csone" path="res://ai/tasks/canSeePlayer.gd" id="4_4b4q4"]
 [ext_resource type="Script" uid="uid://id766yauik2r" path="res://ai/tasks/patrol.gd" id="6_5bb74"]
 [ext_resource type="Texture2D" uid="uid://7l5wr6j3mjel" path="res://scenes/enemies/enemy/Kanie.jpg" id="7_wbf86"]
+[ext_resource type="AudioStream" uid="uid://cvkwrtclclbhc" path="res://assets/audio/music/kayne cursed audio.mp3" id="8_b6002"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x8mcd"]
 radius = 0.2783203
@@ -81,10 +82,11 @@ root_task = SubResource("BTDynamicSelector_b6002")
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_b2syh"]
 
-[node name="Enemy" type="CharacterBody3D" unique_id=1097767646]
+[node name="Enemy" type="CharacterBody3D" unique_id=1097767646 node_paths=PackedStringArray("music")]
 collision_layer = 2
 collision_mask = 13
 script = ExtResource("1_7k104")
+music = NodePath("AudioStreamPlayer3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1761786884]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0107421875, 0)
@@ -109,3 +111,9 @@ collision_mask = 13
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=876171463]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5336552, 0)
 texture = ExtResource("7_wbf86")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=962791502]
+stream = ExtResource("8_b6002")
+max_db = 0.0
+autoplay = true
+max_distance = 100.0

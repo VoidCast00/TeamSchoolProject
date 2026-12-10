@@ -2,7 +2,7 @@ extends Node3D
 
 
 
-@onready var genTscn = preload("res://generator.tscn")
+@onready var genTscn = preload("res://scenes/generator/generator.tscn")
 
 func _ready() -> void:
 	
