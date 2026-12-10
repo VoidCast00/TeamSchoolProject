@@ -21,7 +21,17 @@ func _ready() -> void:
 	MazeRecursiveDivision()
 	var nav_region:NavigationRegion3D = get_parent().get_parent()
 	get_parent().get_parent().bake_navigation_mesh()
-
+	chooseGeneratorRooms()
+	print(Global.generatorRooms)
+	
+func chooseGeneratorRooms():
+	for room in Global.rooms:
+		for slot in Global.generatorRooms.size():
+			if room.size >= Global.generatorRooms[slot].size:
+				Global.generatorRooms[slot] = room
+				break
+				
+	
 
 func generateMaze() -> void:
 	var currentCell := startingCell
@@ -102,7 +112,6 @@ func MazeRecursiveDivision() -> void:
 				#chance to not devide the room further 
 				#save all of the undevided rooms 
 				Global.rooms.append(room)
-				print(room)
 				deleteRooms.append(room)
 				continue
 

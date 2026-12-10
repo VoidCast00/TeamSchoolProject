@@ -20,6 +20,6 @@ func _update_inventory():
 		slot.texture_normal = item.icon if item else null
 
 func _highlight_slot(slot_index: int):
-	for i in range(5):
+	for i in range(3):
 		slots[i].modulate = Color(0.5,0.5,0.5)
 	slots[slot_index].modulate = Color(1.5,1.5,1.5)

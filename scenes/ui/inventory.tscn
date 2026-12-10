@@ -39,22 +39,6 @@ unicode = 51
 [sub_resource type="Shortcut" id="Shortcut_qjyhv"]
 events = [SubResource("InputEventKey_dw5ng")]
 
-[sub_resource type="InputEventKey" id="InputEventKey_0xmy5"]
-device = -1
-keycode = 52
-unicode = 52
-
-[sub_resource type="Shortcut" id="Shortcut_ho8i8"]
-events = [SubResource("InputEventKey_0xmy5")]
-
-[sub_resource type="InputEventKey" id="InputEventKey_qjyhv"]
-device = -1
-keycode = 53
-unicode = 53
-
-[sub_resource type="Shortcut" id="Shortcut_a8ig1"]
-events = [SubResource("InputEventKey_qjyhv")]
-
 [node name="Inventory" type="Node" unique_id=205148348]
 script = ExtResource("1_psafj")
 
@@ -85,14 +69,6 @@ shortcut = SubResource("Shortcut_dw5ng")
 [node name="3" parent="Ui/Hotbar" unique_id=396220998 instance=ExtResource("1_fkxp6")]
 layout_mode = 2
 shortcut = SubResource("Shortcut_qjyhv")
-
-[node name="4" parent="Ui/Hotbar" unique_id=2132856022 instance=ExtResource("1_fkxp6")]
-layout_mode = 2
-shortcut = SubResource("Shortcut_ho8i8")
-
-[node name="5" parent="Ui/Hotbar" unique_id=1219817584 instance=ExtResource("1_fkxp6")]
-layout_mode = 2
-shortcut = SubResource("Shortcut_a8ig1")
 
 [node name="Label" type="Label" parent="Ui" unique_id=1756766013 node_paths=PackedStringArray("label")]
 anchors_preset = 7

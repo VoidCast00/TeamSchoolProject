@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dp7a1wkg0dn7k"]
+
+[ext_resource type="PackedScene" uid="uid://tdo66p43qsls" path="res://scenes/items/interactables.tscn" id="1_mwoq5"]
+[ext_resource type="Texture2D" uid="uid://djcqs2usip4kp" path="res://assets/sprites/items/masterKey/masterKey.PNG" id="1_nl6fm"]
+[ext_resource type="Script" uid="uid://ey1p1ft7pgdv" path="res://scripts/resources/ItemData.gd" id="2_535k1"]
+[ext_resource type="PackedScene" uid="uid://bnf3s5in5orme" path="res://assets/sprites/items/masterKey/key_necromancer_ashen_silver.fbx" id="3_acwjy"]
+
+[resource]
+script = ExtResource("2_535k1")
+ItemName = "Master Key"
+icon = ExtResource("1_nl6fm")
+meshScene = ExtResource("3_acwjy")
+scale = 0.5
+metadata/_custom_type_script = "uid://ey1p1ft7pgdv"
