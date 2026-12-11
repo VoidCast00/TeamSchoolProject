@@ -6,7 +6,7 @@ signal item_drop(item)
 
 const Inventory_space := 3
 @export var inventory: Array[ItemData]
-var selected_slot: int = 1
+var selected_slot: int = 0
 
 # Not in _init: the exported starting items (set in inventory.tscn) are
 # assigned after _init and would replace the empty slots.
@@ -26,7 +26,7 @@ func add_item(item: ItemData) -> bool:
 		if inventory[i] == null:
 				inventory[i] = item
 				inventory_changed.emit()
-				slot_selected.emit(i)
+				select_slot(i)
 				return true
 	return false
 

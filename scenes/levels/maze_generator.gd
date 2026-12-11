@@ -27,6 +27,25 @@ func _ready() -> void:
 	var nav_region:NavigationRegion3D = get_parent().get_parent()
 	get_parent().get_parent().bake_navigation_mesh()
 	chooseGeneratorRooms()
+	spawnLights()
+
+func spawnLights():
+	for room in Global.rooms:
+		var lightsAmmount = 1
+
+		for i in range(lightsAmmount):
+			var randomRoomPos = Global.room_center(room)
+			var light:= SpotLight3D.new()
+			light.light_energy = 10
+			L
+			light.spot_range = 200
+			light.spot_angle = 20
+		
+			add_child(light)
+			light.rotate_x(deg_to_rad(-90))
+			light.global_position = randomRoomPos + Vector3(0,MAZE_SIZE.y, 0)
+			
+			
 
 #keeps the 3 biggest room s
 func chooseGeneratorRooms():
@@ -96,7 +115,7 @@ func resetMaze(size: Vector3i, hollow: bool = false) -> void:
 
 
 func buildRoof(size: Vector3i) -> void:
-	var roof_y := MAZE_SIZE.y - 1
+	var roof_y := MAZE_SIZE.y - 3
 	for x in range(int(-size.x * 0.5), int(size.x * 0.5) + 1):
 		for z in range(int(-size.z * 0.5), int(size.z * 0.5) + 1):
 			maze.set_cell_item(Vector3i(x, roof_y, z), ROOF_ITEM)
