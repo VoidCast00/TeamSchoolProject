@@ -1,11 +1,20 @@
 extends Node3D
+var isPlayerIn = false
+var isGeneratorRunning = false
+var counted = false
 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if isPlayerIn:
+		if Input.is_action_just_pressed("interact") and Global.curItemName == "Canister":
+			isGeneratorRunning = true
+			
+	if isGeneratorRunning:
+		if counted == false:
+			counted = true
+			Global.generatorsRunning += 1
+
+func _on_area_3d_body_entered(player: Node3D) -> void:
+	isPlayerIn = true
+
+func _on_area_3d_body_exited(body: Node3D) -> void:
+	isPlayerIn = false
