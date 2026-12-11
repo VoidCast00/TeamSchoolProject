@@ -37,7 +37,6 @@ func spawnLights():
 			var randomRoomPos = Global.room_center(room)
 			var light:= SpotLight3D.new()
 			light.light_energy = 10
-			L
 			light.spot_range = 200
 			light.spot_angle = 20
 		
