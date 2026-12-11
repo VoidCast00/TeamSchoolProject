@@ -9,7 +9,6 @@ func _ready() -> void:
 	while Global.generatorRooms.is_empty():
 		await get_tree().process_frame
 	
-	print(Global.generatorRooms)
 	for room in Global.generatorRooms:
 		var roomCetner:= Global.room_center(room)
 		var gen : Node3D = genTscn.instantiate() 

@@ -5,12 +5,16 @@ signal slot_selected(slot_index: int)
 signal item_drop(item)
 
 const Inventory_space := 3
-var inventory: Array[ItemData]
-var selected_slot: int = 0
+@export var inventory: Array[ItemData]
+var selected_slot: int = 1
 
-func _init() -> void:
-	for i in Inventory_space:
-		inventory.append(null)
+# Not in _init: the exported starting items (set in inventory.tscn) are
+# assigned after _init and would replace the empty slots.
+# Not in _ready: child nodes (the Hotbar) run their _ready first and read the slots.
+# _enter_tree runs parent-first, before any _ready.
+# resize keeps the starting items and fills the rest with empty (null) slots.
+func _enter_tree() -> void:
+	inventory.resize(Inventory_space)
 		
 func _input(event):
 	if event is InputEventKey and event.is_pressed():

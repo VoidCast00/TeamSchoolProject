@@ -16,6 +16,7 @@ func get_slots():
 
 func _update_inventory():
 	for slot: TextureButton in slots:
+		
 		var item = Inventory.inventory[slot.get_index()]
 		slot.texture_normal = item.icon if item else null
 
