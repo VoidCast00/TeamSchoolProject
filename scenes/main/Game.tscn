@@ -44,7 +44,6 @@ glow_enabled = true
 glow_strength = 2.0
 glow_bloom = 0.05
 glow_blend_mode = 0
-volumetric_fog_enabled = true
 volumetric_fog_density = 0.1737
 volumetric_fog_albedo = Color(0.4, 0.4, 0.43, 1)
 volumetric_fog_sky_affect = 0.794
@@ -84,7 +83,7 @@ shadow_enabled = true
 script = ExtResource("2_f5b4j")
 
 [node name="Player" parent="." unique_id=1761557711 instance=ExtResource("3_pnp1i")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.014926, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0014841557, 4.0116487, 0.013516188)
 collision_mask = 14
 
 [node name="Items" type="Node3D" parent="." unique_id=1221251968]
