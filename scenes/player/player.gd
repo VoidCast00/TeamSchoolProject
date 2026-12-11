@@ -4,6 +4,8 @@ class_name Player
 @onready var interact_ray: RayCast3D = $Neck/Camera3D/InteractRay
 @export var SENS: float = 0.13
 
+#ytt
+
 # Ground movement
 const MAX_SPEED := 7.0
 const RUN_MULT := 1.6
