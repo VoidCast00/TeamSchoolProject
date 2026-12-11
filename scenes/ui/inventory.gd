@@ -4,7 +4,7 @@ signal inventory_changed
 signal slot_selected(slot_index: int)
 signal item_drop(item)
 
-const Inventory_space := 5
+const Inventory_space := 3
 var inventory: Array[ItemData]
 var selected_slot: int = 0
 

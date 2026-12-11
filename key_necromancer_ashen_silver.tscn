@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bp7vvc72ame7i"]
+
+[ext_resource type="PackedScene" uid="uid://bnf3s5in5orme" path="res://assets/sprites/items/masterKey/key_necromancer_ashen_silver.fbx" id="1_kjlev"]
+
+[node name="key_necromancer_ashen_silver" unique_id=1117029961 instance=ExtResource("1_kjlev")]
+
+[node name="key_necromancer_ashen_silver" parent="." index="0" unique_id=945887305]
+transform = Transform3D(0.046424422, 0.9985363, 0.027744772, 0.030779377, 0.026331624, -0.9991791, -0.99844736, 0.04724029, -0.029511912, 0, 0.0625633, -0.026217937)

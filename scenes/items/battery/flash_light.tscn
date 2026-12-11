@@ -8,10 +8,10 @@ script = ExtResource("2_fl8sc")
 spot_light = NodePath("SpotLight3D")
 
 [node name="Model" parent="." unique_id=1418230957 instance=ExtResource("1_4u7vx")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.0012679398, -0.08580923, 0.77951574)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1996897385]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.6645818)
 light_color = Color(0.922576, 0.9082313, 0.8642909, 1)
 light_energy = 7.926
 light_volumetric_fog_energy = 0.25

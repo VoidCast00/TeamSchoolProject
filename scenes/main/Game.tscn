@@ -95,6 +95,10 @@ items = Array[ExtResource("6_vs3mj")]([ExtResource("10_d4olb"), ExtResource("8_p
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.7829094, 0)
 itemData = ExtResource("9_5lm8k")
 
+[node name="Interactables" parent="Items" unique_id=325103204 instance=ExtResource("6_yk2rw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0892663, 6.099114, 0.0831213)
+itemData = ExtResource("11_msvhk")
+
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=670829148]
 navigation_mesh = SubResource("NavigationMesh_d4olb")
 
