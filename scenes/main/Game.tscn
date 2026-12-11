@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://cluxsx1ap4rmu"]
 
-[ext_resource type="Texture2D" uid="uid://8flm7n42bvja" path="res://assets/sprites/environment/skyboxes/panorama_image (2).png" id="1_d4olb"]
 [ext_resource type="Script" uid="uid://dk0mdv66ebcoq" path="res://scenes/main/world_environment.gd" id="2_7n45s"]
 [ext_resource type="Script" uid="uid://hw14pc08mjki" path="res://scenes/main/game_manager.gd" id="2_f5b4j"]
 [ext_resource type="PackedScene" uid="uid://c4qiva2hqxqvh" path="res://scenes/levels/maze.tscn" id="3_2vbg6"]
@@ -26,17 +25,9 @@ emission_enabled = true
 emission = Color(1, 1, 1, 1)
 emission_energy_multiplier = 5.0
 
-[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_h0b2j"]
-panorama = ExtResource("1_d4olb")
-energy_multiplier = 4.0
-
-[sub_resource type="Sky" id="Sky_pnp1i"]
-sky_material = SubResource("PanoramaSkyMaterial_h0b2j")
-
 [sub_resource type="Environment" id="Environment_ohxaf"]
 background_mode = 2
 background_energy_multiplier = 0.5
-sky = SubResource("Sky_pnp1i")
 ambient_light_source = 1
 ambient_light_color = Color(1, 1, 1, 1)
 reflected_light_source = 1
@@ -57,6 +48,7 @@ agent_radius = 0.4
 
 [node name="moonPivot" type="Node3D" parent="." unique_id=924020870]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 400, 500, 0)
+visible = false
 
 [node name="Moon" type="MeshInstance3D" parent="moonPivot" unique_id=48124612]
 transform = Transform3D(120, 0, 0, 0, 120, 0, 0, 0, 120, 309.8703, 246.63202, 0)
@@ -67,17 +59,8 @@ surface_material_override/0 = SubResource("StandardMaterial3D_7n45s")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1477934039 node_paths=PackedStringArray("moonlight", "moon_pivot")]
 environment = SubResource("Environment_ohxaf")
 script = ExtResource("2_7n45s")
-moonlight = NodePath("../moonlight")
+moonlight = NodePath("")
 moon_pivot = NodePath("../moonPivot")
-
-[node name="moonlight" type="DirectionalLight3D" parent="." unique_id=1504416215]
-transform = Transform3D(-0.327615, 0.55020463, 0.76807773, 0.17461765, -0.76367795, 0.62153417, 0.9285349, 0.33774385, 0.15411691, 0, 591.45496, 0)
-visible = false
-light_color = Color(0.82227194, 0.97040194, 0.9999997, 1)
-light_energy = 0.1
-light_volumetric_fog_energy = 0.1
-light_angular_distance = 10.0
-shadow_enabled = true
 
 [node name="GameManager" type="Node" parent="." unique_id=500077631]
 script = ExtResource("2_f5b4j")

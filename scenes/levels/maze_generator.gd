@@ -1,5 +1,7 @@
 extends Node
 
+@export var roof_light: PackedScene
+
 @export var MAZE_SIZE: Vector3i = Vector3i(100, 10,100)
 @export var WALL_HEIGHT: int = 3
 @onready var maze: GridMap = $".."
@@ -24,27 +26,18 @@ func _ready() -> void:
 	resetMaze(MAZE_SIZE, true)
 	buildRoof(MAZE_SIZE)
 	MazeRecursiveDivision()
-	var nav_region:NavigationRegion3D = get_parent().get_parent()
 	get_parent().get_parent().bake_navigation_mesh()
 	chooseGeneratorRooms()
 	spawnLights()
 
 func spawnLights():
 	for room in Global.rooms:
-		var lightsAmmount = 1
-
-		for i in range(lightsAmmount):
-			var randomRoomPos = Global.room_center(room)
-			var light:= SpotLight3D.new()
-			light.light_energy = 10
-			light.spot_range = 200
-			light.spot_angle = 20
+		var pos = Global.room_center(room)
+		maze.set_cell_item(maze.local_to_map(pos + Vector3(0,MAZE_SIZE.y - 3,0)), -1)
+		var instLight: Node3D = roof_light.instantiate()
+		add_child(instLight)
+		instLight.global_position = pos + Vector3(0,MAZE_SIZE.y - 3.0,0)
 		
-			add_child(light)
-			light.rotate_x(deg_to_rad(-90))
-			light.global_position = randomRoomPos + Vector3(0,MAZE_SIZE.y, 0)
-			
-			
 
 #keeps the 3 biggest room s
 func chooseGeneratorRooms():

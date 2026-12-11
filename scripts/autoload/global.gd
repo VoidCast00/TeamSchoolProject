@@ -30,6 +30,8 @@ func cell_to_world(cell: Vector2) -> Vector3: # fix the scale problem
 func room_center(room: Rect2i) -> Vector3:
 	return cell_to_world(Vector2(room.position) + (Vector2(room.size) / 2.0))
 
+func room_centerMap(room: Rect2i) -> Vector2i:
+	return Vector2(room.position) + (Vector2(room.size) / 2.0)
 
 func random_point_in_room(room: Rect2i) -> Vector3:
 	var cell := Vector3i(
